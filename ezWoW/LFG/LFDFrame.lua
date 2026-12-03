@@ -5,6 +5,8 @@ local LFR_ULDUAR = 5001
 local enabledDungeons = { [LFR_RANDOM] = true, [LFR_ICECROWN_CITADEL] = true, [LFR_ULDUAR] = true }
 local enabledDungeonsCount = 0
 
+local killedBossesText = EZTEXT_RAID_FINDER_BOSSES_KILLED
+
 local function IsLFRDungeon(dungeonId)
 	local id = tonumber(dungeonId)
 	return id and id >= LFR_RANDOM and id <= LFR_ULDUAR
@@ -13,6 +15,7 @@ end
 LFRProposal = { }
 LFRStatus = { dungeonId = 0 }
 
+LFDDungeonReadyRewardTemplate = "LFDDungeonReadyRewardTemplate"; -- Fix blizzard bug (from ezCollection)
 
 function LFDDungeonReadyStatusGrouped_UpdateIcon(button, buttonRole)
 	button.texture:SetTexCoord(GetTexCoordsForRole(buttonRole));
@@ -301,8 +304,6 @@ function LFDQueueFrameRaid_UpdateFrame()
 	local doneToday, moneyBase, moneyVar, experienceBase, experienceVar, numRewards = GetLFGDungeonRewards(dungeonID);
 	local numRandoms = 4 - GetNumPartyMembers();
 	local moneyAmount = moneyBase + moneyVar * numRandoms;
-	local experienceGained = experienceBase + experienceVar * numRandoms;
-
 	
 	local backgroundTexture = "Interface\\AddOns\\ezWoW\\Textures\\LFR-"..textureFilename
 	
@@ -358,7 +359,7 @@ function LFDQueueFrameRaid_UpdateFrame()
 		_G[parentName.."Item"..i]:Hide();
 	end
 	
-	if ( numRewards > 0 or ((moneyVar == 0 and experienceVar == 0) and (moneyAmount > 0 or experienceGained > 0)) ) then
+	if ( numRewards > 0 or ((moneyVar == 0 and experienceVar == 0) and (moneyAmount > 0)) ) then
 		parentFrame.rewardsLabel:Show();
 		parentFrame.rewardsDescription:Show();
 		lastFrame = parentFrame.rewardsDescription;
@@ -385,32 +386,24 @@ function LFDQueueFrameRaid_UpdateFrame()
 		parentFrame.moneyLabel:Show();
 		parentFrame.moneyFrame:Show()
 		
-		parentFrame.xpLabel:SetPoint("TOPLEFT", lastFrame, "BOTTOMLEFT", 0, -5);
-		
 		lastFrame = parentFrame.moneyLabel;
 	else
 		parentFrame.moneyLabel:Hide();
 		parentFrame.moneyFrame:Hide();
-		
 	end
 	
-	if ( experienceGained > 0 ) then
-		parentFrame.xpAmount:SetText(experienceGained);
-		
-		if ( lastFrame == parentFrame.moneyLabel ) then
-			parentFrame.xpLabel:SetPoint("TOPLEFT", lastFrame, "BOTTOMLEFT", 0, -5);
-		else
-			parentFrame.xpLabel:SetPoint("TOPLEFT", lastFrame, "BOTTOMLEFT", 20, -10);
-		end
-		parentFrame.xpLabel:Show();
-		parentFrame.xpAmount:Show();
-		
-		lastFrame = parentFrame.xpLabel;
+	parentFrame.bossesKilled.text:SetText(killedBossesText)
+
+	if lastFrame == parentFrame.moneyLabel then
+		parentFrame.bossesKilled:SetPoint("TOPLEFT", lastFrame, "BOTTOMLEFT", -20, -10)
 	else
-		parentFrame.xpLabel:Hide();
-		parentFrame.xpAmount:Hide();
+		parentFrame.bossesKilled:SetPoint("TOPLEFT", lastFrame, "BOTTOMLEFT", 0, -10)
 	end
-	
+
+	parentFrame.bossesKilled:SetWidth(parentFrame.bossesKilled.text:GetWidth())
+
+	lastFrame = parentFrame.bossesKilled
+
 	parentFrame.spacer:SetPoint("TOPLEFT", lastFrame, "BOTTOMLEFT", 0, -10);
 end
 
@@ -731,4 +724,8 @@ ezWoW:RegisterHandler("LFR_CONFIG", function(config)
 		LFDParentFrameTab1:Hide()
 		LFDParentFrameTab2:Hide()
 	end
+end)
+
+ezWoW:RegisterHandler("LFR_BOSSES_KILLED", function(count)
+	killedBossesText = string.format(EZTEXT_RAID_FINDER_BOSSES_KILLED, count)
 end)

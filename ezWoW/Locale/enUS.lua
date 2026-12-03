@@ -8,6 +8,9 @@ RANDOM_RAID_IS_READY = "Your Random Raid group is ready!";
 EZTEXT_DUNGEON_FINDER   = "Dungeon finder"
 EZTEXT_RAID_FINDER      = "Raid finder"
 
+EZTEXT_RAID_FINDER_BOSSES_KILLED = "Daily boss kills: %d"
+EZTEXT_RAID_FINDER_BOSSES_KILLED_DESC = "For rirst 15 bosses you wil receive Orbs of Mystery:\n • 3 in Icecrown Citadel\n • 2 in Ulduar\n • 3 in Ulduar in harde mode\n\nAfter that:\n • 3 orbs for the last boss in quarter in Icecrown Citadel \n • 1 orb for every other boss.\n\nCounter is shared for both Icecrown Citadel and Ulduar and will be reset in the same time as daily quest."
+
 EZTEXT_LADDER           = "Ladder"
 EZTEXT_LADDER_HISTORY   = "Games History"
 EZTEXT_LADDER_NO_GAMES  = "You haven't played any games in this season"

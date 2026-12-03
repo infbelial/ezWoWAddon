@@ -218,16 +218,6 @@
 										<Anchor point="TOPLEFT" relativeTo="$parentPUGDescription" relativePoint="BOTTOMLEFT" x="20" y="-10"/>
 									</Anchors>
 								</FontString>
-								<FontString name="$parentXPLabel" inherits="QuestFont" justifyH="LEFT" parentKey="xpLabel" text="EXPERIENCE_COLON">
-									<Anchors>
-										<Anchor point="TOPLEFT" relativeTo="$parentMoneyLabel" relativePoint="BOTTOMLEFT" x="0" y="-5"/>
-									</Anchors>
-								</FontString>
-								<FontString name="$parentXPAmount" inherits="NumberFontNormalLarge" justifyH="LEFT" parentKey="xpAmount">
-									<Anchors>
-										<Anchor point="LEFT" relativeTo="$parentXPLabel" relativePoint="RIGHT" x="10" y="0"/>
-									</Anchors>
-								</FontString>
 							</Layer>
 						</Layers>
 						<Frames>
@@ -247,10 +237,32 @@
 									</OnLoad>
 								</Scripts>
 							</Frame>
+							<Frame name="$parentBossesKilled" parentKey="bossesKilled">
+								<Size x="147" y="10"/>
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentMoneyLabel" relativePoint="BOTTOMLEFT" x="-20" y="-10"/>
+								</Anchors>
+								<Layers>
+									<Layer level="ARTWORK">
+										<FontString name="$parentBossesKilled" inherits="QuestFont" justifyH="LEFT" parentKey="text">
+											<Anchors>
+												<Anchor point="TOPLEFT"/>
+											</Anchors>
+										</FontString>
+									</Layer>
+								</Layers>
+								<Scripts>
+									<OnEnter>
+										GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+										GameTooltip:SetText(EZTEXT_RAID_FINDER_BOSSES_KILLED_DESC, nil, nil, nil, nil, 1);
+									</OnEnter>
+									<OnLeave function="GameTooltip_Hide"/>
+								</Scripts>
+							</Frame>
 							<Frame name="$parentSpacer" parentKey="spacer">
 								<Size x="2" y="2"/>
 								<Anchors>
-									<Anchor point="TOPLEFT" relativeTo="$parentXPLabel" relativePoint="BOTTOMLEFT" x="0" y="-10"/>
+									<Anchor point="TOPLEFT" relativeTo="$parentBossesKilled" relativePoint="BOTTOMLEFT" x="0" y="-10"/>
 								</Anchors>
 							</Frame>
 						</Frames>
@@ -261,7 +273,7 @@
 								self.rewardsDescription:SetTextColor(1, 1, 1);
 								self.pugDescription:SetTextColor(1, 1, 1);
 								self.moneyLabel:SetTextColor(1, 1, 1);
-								self.xpLabel:SetTextColor(1, 1, 1);
+								self.bossesKilled.text:SetTextColor(1, 1, 1);
 							</OnLoad>
 						</Scripts>
 					</Frame>

@@ -179,6 +179,20 @@ function ezWoW:HandleLFRConfig(msg)
     return true
 end
 
+function ezWoW:HandleLFRBossesKilled(msg)
+    -- FIXME: I forgot ; at the end of the packet on the server side
+    local startpos, endpos = view.str:find("[-+]?%d*%.?%d+", view.startpos)
+    if not startpos or startpos ~= view.startpos then
+        return false
+    end
+
+    local result = view.str:sub(startpos, endpos)
+    local bossCount = tonumber(result)
+
+    self:CallHandlers("LFR_BOSSES_KILLED", result)
+    return true
+end
+
 local handlers =
 {
     ["INIT"]            = ezWoW.HandleInit,
@@ -189,6 +203,7 @@ local handlers =
     ["SET_SUB"]         = ezWoW.HandleSubscriptions,
     ["SET_OBJECT"]      = ezWoW.HanldeSetObject,
     ["LFR_CONFIG"]      = ezWoW.HandleLFRConfig,
+    ["LFR_BOSSES_KILLED"] = ezWoW.HandleLFRBossesKilled,
 }
 
 function ezWoW:HandleMessage(message)
